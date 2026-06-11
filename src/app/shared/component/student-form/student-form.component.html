@@ -1,0 +1,28 @@
+
+<mat-card>
+    <form #studentform="ngForm" (ngSubmit)="onSubmit()">
+      <h1 class="text-center">{{isineditmode ?'Update' :'Add student'}}</h1>
+    <div class="form-group">
+        <label for="fname">fname</label>
+        <input type="text" class="form-control" name="fname" ngModel required>
+    </div>
+       <div class="form-group">
+        <label for="lname">lname</label>
+        <input type="text" class="form-control" name="lname" ngModel required>
+    </div>
+       <div class="form-group">
+        <label for="email">email</label>
+        <input type="text" class="form-control" name="email" ngModel required>
+    </div>
+       <div class="form-group">
+        <label for="Iscomplete">Iscomplete</label>
+        <select type="text" class="form-control" name="Iscomplete" ngModel required>
+            <option [ngValue]="true">Yes</option>
+            <option [ngValue]="false">No</option>
+
+        </select>
+    </div>
+    <button mat-raised-button color="primary" [disabled]="studentform.invalid" class="w-100" *ngIf="!isineditmode">Add student</button>
+    <button mat-raised-button color="primary" [disabled]="studentform.invalid" class="w-100" *ngIf="isineditmode" (click)="onUpdate()">Update</button>
+</form>
+</mat-card>

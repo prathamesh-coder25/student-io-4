@@ -1,0 +1,43 @@
+
+<div class="card">
+    <div class="card-body table-responsive">
+        <table class="table table-bordered" *ngIf="getstudent.length >0; else nostudent table-responsive">
+    <thead>
+        <tr>
+            <th>Sr.No</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Iscomplete</th>
+            <th>Edit</th>
+            <th>Delete</th>
+      
+        </tr>
+
+    </thead>
+    <tbody>
+        <tr *ngFor="let std of getstudent;index as i; TrackBy : trackbystudent">
+            <td>{{i+1}}</td>
+            <td>{{std.fname}} {{std.lname}}</td>
+            <td>{{std.email}}</td>
+            <td>{{std.Iscomplete ? 'yes' :'No'}}</td>
+            <td>
+                <button mat-mini-fab color="primary" (click)="onEdit(std)">
+                    <mat-icon>edit</mat-icon>
+                </button>
+            </td>
+            <td>
+                   <button mat-mini-fab color="warn" (click)="onRemove(std.stdId)">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </td>
+       
+        </tr>
+    </tbody>
+</table>
+    </div>
+</div>
+
+
+<ng-template #nostudent>
+  <p class="alert alert-danger">No Student Data Available!!!</p>
+</ng-template>
